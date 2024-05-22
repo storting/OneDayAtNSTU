@@ -72,8 +72,8 @@ public class playerMovement : MonoBehaviour
     {
 
         _isGraunded = _isGraund();
+        Reflect(); 
         Movement();
-        Reflect();
         Lunge();
         GraundLogic();
     }
@@ -113,17 +113,17 @@ public class playerMovement : MonoBehaviour
     }
     private void Lunge()
     {
-        if(Input.GetKeyDown((KeyCode.LeftShift)) && _cunSplesh)
+        if(Input.GetKeyDown((KeyCode.LeftShift)) && _cunSplesh && !_stopMove)
         {
             _rb.velocity = new Vector2(0, 0);
             _cunSplesh = false;
             StartCoroutine(spleshKD());
             Debug.Log("Splesh");
-            if(!_faceRight)
+            if(_rb.transform.localScale.x < 0)
             {
                 _rb.AddForce(Vector2.left * LungeImpulse, ForceMode2D.Impulse);
             }
-            if (_faceRight)
+            if (_rb.transform.localScale.x > 0)
             {
                 _rb.AddForce(Vector2.right * LungeImpulse, ForceMode2D.Impulse);
             }
@@ -157,7 +157,7 @@ public class playerMovement : MonoBehaviour
             _jumpCount = 0;
             StartCoroutine(jumpKD());
         }
-        else if (Input.GetKeyDown(KeyCode.Space) && _cunJump && !rayBoom)
+/*        else if (Input.GetKeyDown(KeyCode.Space) && _cunJump && !rayBoom)
         {
             if (_cunBoom)
             {
@@ -171,8 +171,8 @@ public class playerMovement : MonoBehaviour
                 StartCoroutine(boomKD());
             }
         } 
-    }
-    private void Reflect()
+ */   }
+    private void Reflect()  
     {
         if (_moveInput.x == -1)
         {
