@@ -23,7 +23,7 @@ public class playerMovement : MonoBehaviour
     private bool _cunSplesh = true;
     public bool _cunBoom = true;
     private bool _doBoom = false;
-    private bool _stopMove = false;
+    public bool _stopMove = false;
     public bool _cunJump = false;
     private Rigidbody2D _rb;
     private BoxCollider2D _boxCollider2D;
@@ -150,7 +150,7 @@ public class playerMovement : MonoBehaviour
             _rb.AddForce(_moveInput * speed);
         }
         
-        if (Input.GetKeyDown(KeyCode.Space) && _jumpCount == 1 && _isGraunded && !_doBoom)
+        if (Input.GetKeyDown(KeyCode.Space) && _jumpCount == 1 && _isGraunded && !_doBoom && !_stopMove)
         {
             _rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
             Debug.Log("Jump");
@@ -174,17 +174,17 @@ public class playerMovement : MonoBehaviour
  */   }
     private void Reflect()  
     {
-        if (_moveInput.x == -1)
+        if (_moveInput.x == -1 && !_stopMove)
         {
             _rb.transform.localScale = new Vector3(-_localScale.x, _rb.transform.localScale.y, _rb.transform.localScale.z);
             _faceRight = false;
         }
-        if (_moveInput.x == 1) 
+        if (_moveInput.x == 1 && !_stopMove) 
         {
             _rb.transform.localScale = new Vector3(+_localScale.x, _rb.transform.localScale.y, _rb.transform.localScale.z);
             _faceRight = true;
         }
-        if (_moveInput.x == 0)
+        if (_moveInput.x == 0 && !_stopMove)
         {
             //_rb.transform.localScale = new Vector3(Math.Abs(_rb.transform.localScale.x), _rb.transform.localScale.y, _rb.transform.localScale.z);
             _faceRight = true;
