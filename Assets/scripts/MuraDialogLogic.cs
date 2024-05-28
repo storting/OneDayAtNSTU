@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class MuraDialogLogic : MonoBehaviour
 {
+    public GameObject BlockToTraul;
     public GameObject butOutMura;
     public GameObject MuraAeraDialog;
     public GameObject textObj;
@@ -23,6 +24,15 @@ public class MuraDialogLogic : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Input.GetKeyUp(KeyCode.Space))
+        {
+            if (!_diologGoing)
+            {
+                SwitchText();
+                _diologGoing = true;
+            }
+
+        }
         if (_diologGoing)
         {
             if(_timer <= 0)
@@ -37,8 +47,13 @@ public class MuraDialogLogic : MonoBehaviour
                 {
                     buttonObj.SetActive(true);
                     _diologGoing=false; 
+                    if (Input.GetKeyUp(KeyCode.Space))
+                    {
+                        SwitchText();
+                    }
                 }
                 
+
             }
             else
             {
@@ -79,9 +94,11 @@ public class MuraDialogLogic : MonoBehaviour
             butOutMura.SetActive(true);
             Destroy(textObj);
             Destroy(MuraAeraDialog);
+            Destroy(BlockToTraul);
             scrpt._stopMove = false;
        }
     }
+
     public void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
@@ -97,6 +114,8 @@ public class MuraDialogLogic : MonoBehaviour
             _textIndex = 0;
             _textArray = words;
             _startTimer = Speed;
+            SwitchText();
+            _diologGoing = true;
         }
     }
 }

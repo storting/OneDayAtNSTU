@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 public class TraulckoDialogLogic : MonoBehaviour
 {
+    public GameObject ButOutTraul;
     public GameObject TroulAeraDialog;
     public GameObject textObj;
     public GameObject buttonObj;
@@ -22,6 +23,15 @@ public class TraulckoDialogLogic : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Input.GetKeyUp(KeyCode.Space))
+        {
+            if (!_diologGoing)
+            {
+                SwitchText();
+                _diologGoing = true;
+            }
+
+        }
         if (_diologGoing)
         {
             if (_timer <= 0)
@@ -36,8 +46,11 @@ public class TraulckoDialogLogic : MonoBehaviour
                 {
                     buttonObj.SetActive(true);
                     _diologGoing = false;
+                    if (Input.GetKeyUp(KeyCode.Space))
+                    {
+                        SwitchText();
+                    }
                 }
-
             }
             else
             {
@@ -84,6 +97,7 @@ public class TraulckoDialogLogic : MonoBehaviour
         }
         else if (NumText == 0)
         {
+            ButOutTraul.SetActive(true);
             Destroy(textObj);
             Destroy(TroulAeraDialog);
             scrpt._stopMove = false;
@@ -105,6 +119,7 @@ public class TraulckoDialogLogic : MonoBehaviour
             _textIndex = 0;
             _textArray = words;
             _startTimer = Speed;
+            SwitchText();
         }
     }
 }

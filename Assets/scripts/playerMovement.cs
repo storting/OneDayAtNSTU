@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditor.Timeline;
 using UnityEngine;
 
 public class playerMovement : MonoBehaviour
@@ -17,7 +16,7 @@ public class playerMovement : MonoBehaviour
     public float GraundCheckRadius;
     public GameObject DamageZone;
     public float TimeForMove;
-
+    public Animator AnimPlayer;
 
     public bool _isGraunded;
     private bool _cunSplesh = true;
@@ -148,8 +147,20 @@ public class playerMovement : MonoBehaviour
         if(!_stopMove)
         {
             _rb.AddForce(_moveInput * speed);
+            if(_moveInput.x != 0)
+            {
+                AnimPlayer.Play("Run");
+            }
+            else
+            {
+                AnimPlayer.Play("Idle");
+            }
         }
-        
+        else
+        {
+            AnimPlayer.Play("Idle");
+        }
+
         if (Input.GetKeyDown(KeyCode.Space) && _jumpCount == 1 && _isGraunded && !_doBoom && !_stopMove)
         {
             _rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 using UnityEngine.UI;
 public class KarpDialogLogic : MonoBehaviour
 {
@@ -22,6 +23,15 @@ public class KarpDialogLogic : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (Input.GetKeyUp(KeyCode.Space))
+        {
+            if(!_diologGoing)
+            {
+                SwitchText();
+                _diologGoing = true;
+            }
+            
+        }
         if (_diologGoing)
         {
             if (_timer <= 0)
@@ -37,17 +47,16 @@ public class KarpDialogLogic : MonoBehaviour
                     buttonObj.SetActive(true);
                     _diologGoing = false;
                 }
-
             }
             else
             {
                 _timer -= Time.fixedDeltaTime;
             }
-        }
+        } 
     }
+
     public void SwitchText()
     {
-
         if (NumText == 1)
         {
             _diologGoing = true;
@@ -105,6 +114,7 @@ public class KarpDialogLogic : MonoBehaviour
             _textIndex = 0;
             _textArray = words;
             _startTimer = Speed;
+            SwitchText();
         }
     }
 }

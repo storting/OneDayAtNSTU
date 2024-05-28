@@ -11,6 +11,7 @@ public class FrameSwitchFloor : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             activeFrame.SetActive(true);
+            Debug.Log("Player entered " + activeFrame.name + " frame");
         }
     }
     private void OnTriggerExit2D(Collider2D other)
@@ -18,6 +19,7 @@ public class FrameSwitchFloor : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             activeFrame.SetActive(false);
+            Debug.Log("Player exit " + activeFrame.name + " frame");
         }
     }
 }
