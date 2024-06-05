@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DoorOutTraulScrp : MonoBehaviour
+public class DoorOutTraulScrp : Sounds
 {
     public GameObject panelFill;
     public GameObject but;
@@ -12,6 +12,7 @@ public class DoorOutTraulScrp : MonoBehaviour
 
     public void StartAnim()
     {
+        PlaySoundUnder(sounds[0], pos:playerTrn);
         panelFill.SetActive(true);
         animFillScreen.Play("fill 1");
     }

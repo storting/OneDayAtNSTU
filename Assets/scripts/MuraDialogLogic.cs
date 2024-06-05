@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-public class MuraDialogLogic : MonoBehaviour
+public class MuraDialogLogic : Sounds
 {
     public GameObject BlockToTraul;
     public GameObject butOutMura;
@@ -10,7 +11,8 @@ public class MuraDialogLogic : MonoBehaviour
     public GameObject textObj;
     public GameObject buttonObj;
     public int NumText = 0;
-    public Text text;
+    public TextMeshProUGUI text;
+    public Transform NPSPos;
     
     playerMovement scrpt;
     private float _startTimer;
@@ -42,6 +44,10 @@ public class MuraDialogLogic : MonoBehaviour
                     _i++;
                     _timer = _startTimer;
                     text.text += _textArray[_textIndex].Substring(_i - 1, 1);
+                    if (_i % 2 == 0)
+                    {
+                        PlaySound(sounds[0], volume: 0.8f);
+                    }
                 }
                 else
                 {
@@ -70,27 +76,33 @@ public class MuraDialogLogic : MonoBehaviour
             text.text = "";
             buttonObj.SetActive(false);
             NumText = 2;
+            PlaySound(sounds[1], p1: 0.7f, p2: 0.7f);
         }
         else if (NumText == 2)
         {
+            StopSound(sounds[1]);
             _i = 0;
             _diologGoing = true;
             text.text = "";
             buttonObj.SetActive(false);
             _textIndex++;
             NumText = 3;
+
         }
         else if (NumText == 3)
         {
+            StopSound(sounds[1]);
             _i = 0;
             _diologGoing = true;
             text.text = "";
             buttonObj.SetActive(false);
             _textIndex++;
             NumText = 0;
+            PlaySound(sounds[1], p1: 0.7f, p2: 0.7f);
         }
         else if (NumText == 0)
         {
+            scrpt._dialogeGoing = false;
             butOutMura.SetActive(true);
             Destroy(textObj);
             Destroy(MuraAeraDialog);
@@ -109,6 +121,8 @@ public class MuraDialogLogic : MonoBehaviour
             words[2] = "За допуском...:D";
             scrpt = other.GetComponent<playerMovement>();
             scrpt._stopMove = true;
+            scrpt._dialogeGoing = true;
+            scrpt.NPStrans = NPSPos.transform;
             textObj.SetActive(true);
             _i = 0;
             _textIndex = 0;

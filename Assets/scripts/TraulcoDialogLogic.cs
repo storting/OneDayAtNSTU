@@ -1,17 +1,20 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-public class TraulckoDialogLogic : MonoBehaviour
+public class TraulckoDialogLogic : Sounds
 {
     public GameObject ButOutTraul;
     public GameObject TroulAeraDialog;
     public GameObject textObj;
     public GameObject buttonObj;
     public int NumText = 0;
-    public Text text;
+    public TextMeshProUGUI text;
+    public Transform NPSPos;
 
     playerMovement scrpt;
+
     private float _startTimer;
     private float _timer;
     private bool _diologGoing = false;
@@ -41,6 +44,10 @@ public class TraulckoDialogLogic : MonoBehaviour
                     _i++;
                     _timer = _startTimer;
                     text.text += _textArray[_textIndex].Substring(_i - 1, 1);
+                    if (_i % 2 == 0)
+                    {
+                        PlaySound(sounds[0], volume: 0.8f);
+                    }
                 }
                 else
                 {
@@ -67,36 +74,44 @@ public class TraulckoDialogLogic : MonoBehaviour
             text.text = "";
             buttonObj.SetActive(false);
             NumText = 2;
+            PlaySound(sounds[1], p1: 1.2f, p2: 1.2f);
         }
         else if (NumText == 2)
         {
+            StopSound(sounds[1]);
             _i = 0;
             _diologGoing = true;
             text.text = "";
             buttonObj.SetActive(false);
             _textIndex++;
             NumText = 3;
+            PlaySound(sounds[1], p1: 1.2f, p2: 1.2f);
         }
         else if (NumText == 3)
         {
+            StopSound(sounds[1]);
             _i = 0;
             _diologGoing = true;
             text.text = "";
             buttonObj.SetActive(false);
             _textIndex++;
             NumText = 4;
+            PlaySound(sounds[1], p1: 1.2f, p2: 1.2f);
         }
         else if (NumText == 4)
         {
+            StopSound(sounds[1]);
             _i = 0;
             _diologGoing = true;
             text.text = "";
             buttonObj.SetActive(false);
             _textIndex++;
             NumText = 0;
+            PlaySound(sounds[1], p1: 1.2f, p2: 1.2f);
         }
         else if (NumText == 0)
         {
+            scrpt._dialogeGoing = false;
             ButOutTraul.SetActive(true);
             Destroy(textObj);
             Destroy(TroulAeraDialog);
@@ -114,6 +129,8 @@ public class TraulckoDialogLogic : MonoBehaviour
             words[3] = "ѕишите объ€снительную.";
             scrpt = other.GetComponent<playerMovement>();
             scrpt._stopMove = true;
+            scrpt._dialogeGoing = true;
+            scrpt.NPStrans = NPSPos.transform;
             textObj.SetActive(true);
             _i = 0;
             _textIndex = 0;

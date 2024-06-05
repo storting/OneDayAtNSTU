@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DoorOutMura : MonoBehaviour
+public class DoorOutMura : Sounds
 {
     public GameObject panelFill;
     public GameObject but;

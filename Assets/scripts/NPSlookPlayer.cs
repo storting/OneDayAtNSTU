@@ -12,6 +12,7 @@ public class NPSlookPlayer : MonoBehaviour
     {
         srNPS = gameObject.GetComponent<SpriteRenderer>();
     }
+
     private void FixedUpdate()
     {
         if(PlayerTransform.position.x < transform.position.x)

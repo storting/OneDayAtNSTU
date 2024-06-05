@@ -3,9 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class playerMovement : MonoBehaviour
-{
-    
+public class playerMovement : Sounds
+{    
     public float speed;
     public float jumpForce;
     public float LungeImpulse;
@@ -17,38 +16,50 @@ public class playerMovement : MonoBehaviour
     public GameObject DamageZone;
     public float TimeForMove;
     public Animator AnimPlayer;
-
+    public bool _dialogeGoing;
+    public Transform NPStrans;
+    public GameObject ESCMen;
+    public bool ESCMenBool = false;
+    public bool rayBoom;
     public bool _isGraunded;
-    private bool _cunSplesh = true;
     public bool _cunBoom = true;
-    private bool _doBoom = false;
     public bool _stopMove = false;
     public bool _cunJump = false;
+    public Texture2D Cursor;
+
+    private AudioListener AudioListener;
+    private AudioSource asc;
+    private bool _cunSplesh = true;    
+    private bool _doBoom = false;    
     private Rigidbody2D _rb;
     private BoxCollider2D _boxCollider2D;
     private Vector2 _moveInput;
     private Vector3 _localScale;
     private int _jumpCount = 1;
     private bool _faceRight;
-    public bool rayBoom;
 
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
         _localScale = _rb.transform.localScale;
         _boxCollider2D = GetComponent<BoxCollider2D>();
+        asc = gameObject.GetComponent<AudioSource>();
+        AudioListener = GameObject.FindGameObjectWithTag("MainCamera").GetComponent<AudioListener>();
     }
+
     IEnumerator cayoteTimer()
     {
         yield return new WaitForSeconds(0.1f);
         _cunJump = true;
     }
+
     IEnumerator jumpKD()
     {
         yield return new WaitForSeconds(0.3f);
         _jumpCount = 1;
         _cunJump = true;
     }
+
     IEnumerator doBoom()
     {
         yield return new WaitForSeconds(0.5f);
@@ -56,6 +67,7 @@ public class playerMovement : MonoBehaviour
         _stopMove = false;
         DamageZone.SetActive(false);
     }
+
     IEnumerator boomKD()
     {
         yield return new WaitForSeconds(boomKd);
@@ -67,14 +79,19 @@ public class playerMovement : MonoBehaviour
         yield return new WaitForSeconds(spleshTimeKD);
         _cunSplesh = true;
     }
+
+    private void Update()
+    {
+        ESCmenu();
+    }
+
     private void FixedUpdate()
     {
-
         _isGraunded = _isGraund();
         Reflect(); 
         Movement();
         Lunge();
-        GraundLogic();
+        GraundLogic();        
     }
 
     private bool _isGraund()
@@ -110,6 +127,7 @@ public class playerMovement : MonoBehaviour
             StartCoroutine(cayoteTimer());
         }
     }
+
     private void Lunge()
     {
         if(Input.GetKeyDown((KeyCode.LeftShift)) && _cunSplesh && !_stopMove)
@@ -126,10 +144,9 @@ public class playerMovement : MonoBehaviour
             {
                 _rb.AddForce(Vector2.right * LungeImpulse, ForceMode2D.Impulse);
             }
-
-        }
-            
+        }            
     }
+
     private void Movement()
     {
         if (_faceRight)
@@ -168,21 +185,9 @@ public class playerMovement : MonoBehaviour
             _jumpCount = 0;
             StartCoroutine(jumpKD());
         }
-/*        else if (Input.GetKeyDown(KeyCode.Space) && _cunJump && !rayBoom)
-        {
-            if (_cunBoom)
-            {
-                _rb.velocity = new Vector2(0, 0);
-                _cunBoom = false;
-                _rb.AddForce(-Vector2.up * 300f, ForceMode2D.Impulse);
-                _doBoom = true;
-                _stopMove = true;
-                Debug.Log("BOOOm");
-                StartCoroutine(doBoom());
-                StartCoroutine(boomKD());
-            }
-        } 
- */   }
+
+    }
+
     private void Reflect()  
     {
         if (_moveInput.x == -1 && !_stopMove)
@@ -197,16 +202,52 @@ public class playerMovement : MonoBehaviour
         }
         if (_moveInput.x == 0 && !_stopMove)
         {
-            //_rb.transform.localScale = new Vector3(Math.Abs(_rb.transform.localScale.x), _rb.transform.localScale.y, _rb.transform.localScale.z);
             _faceRight = true;
         }
-    }
-    private void OnCollisionEnter2D(Collision2D other)
-    {
-        if(_doBoom) 
+        if (_dialogeGoing)
         {
-            Debug.Log("QWEWQEQWEW");
-            DamageZone.SetActive(true);
+            if(gameObject.transform.position.x > NPStrans.position.x)
+            {
+                _rb.transform.localScale = new Vector3(-_localScale.x, _rb.transform.localScale.y, _rb.transform.localScale.z);
+                _faceRight = true;
+            }
+            else
+            {
+                _rb.transform.localScale = new Vector3(+_localScale.x, _rb.transform.localScale.y, _rb.transform.localScale.z);
+                _faceRight = false;
+            }
         }
+    }
+
+    public void OffESC()
+    {
+        ESCMenBool = false;
+        ESCMen.SetActive(false);
+        Time.timeScale = 1f;
+        asc.volume = 0.064f;
+        AudioListener.volume = 1f;
+    }
+
+    private void ESCmenu()
+    {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            if (!ESCMen.activeSelf)
+            {
+                ESCMenBool = true;
+                ESCMen.SetActive(true);
+                Time.timeScale = 0.0f;
+                asc.volume = 0f;
+                AudioListener.volume = 0f;
+            }
+            else
+            {
+                ESCMenBool = false;
+                ESCMen.SetActive(false);
+                Time.timeScale = 1f;
+                asc.volume = 0.064f;
+                AudioListener.volume = 1f;
+            }
+        }   
     }
 }

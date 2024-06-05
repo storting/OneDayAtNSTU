@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DoorMura : MonoBehaviour
+public class DoorMura : Sounds
 {
     public GameObject panelFill;
     public GameObject but;
@@ -25,11 +25,12 @@ public class DoorMura : MonoBehaviour
     {
         playerTrn.transform.position = MuraPointTrn.transform.position;
         Destroy(but);
+        
     }
     public void MuraOutTeleportPoint()
     {
         playerTrn.transform.position = MuraOutPointTrn.transform.position;
-        but.SetActive(false);
+        but.SetActive(false);;
     }
     private void OnTriggerEnter2D(Collider2D other)
     {

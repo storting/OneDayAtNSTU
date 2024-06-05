@@ -2,14 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DoorTraulScrp : MonoBehaviour
+public class DoorTraulScrp : Sounds
 {
     public GameObject panelFill;
     public GameObject but;
     public Transform playerTrn;
     public Transform TraulPointTrn;
     public Transform TraulOutPointTrn;
-    public Animator animFillScreen;
+    public Animator animFillScreen;   
 
     public void StartAnim()
     {
@@ -26,7 +26,7 @@ public class DoorTraulScrp : MonoBehaviour
         panelFill.SetActive(false);
     }
     public void TraulTeleportPoint()
-    {
+    {        
         playerTrn.transform.position = TraulPointTrn.transform.position;
         Destroy(but);
     }
