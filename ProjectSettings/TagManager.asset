@@ -3,15 +3,17 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 2
-  tags: []
+  tags:
+  - Graund
+  - VC
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Graund
   - Water
   - UI
-  - 
+  - Post Processing
   - 
   - 
   - 
